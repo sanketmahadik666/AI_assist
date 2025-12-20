@@ -252,6 +252,7 @@ fallbacks:
    uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
    ```
 
+
 ### Dependencies (requirements.txt)
 ```
 fastapi==0.104.1
@@ -325,3 +326,25 @@ ai-receptionist/
 - **User Feedback**: Allow users to report issues for model fine-tuning
 - **Model Updates**: Scripted process for updating models without downtime
 - **Scalability Adjustments**: Dynamic model selection based on system load
+
+Automated Model Fine-tuning and Deployment:
+
+Suggestion: Given that your intent classification model (DistilBERT) is fine-tuned and user feedback is mentioned for fine-tuning, you could establish an automated workflow for retraining and deploying updated models. This would involve a data collection and labeling pipeline, a scripted fine-tuning process, model versioning, and potentially A/B testing or gradual rollouts.
+Benefit: This ensures the system continuously improves its accuracy and adapts to new patterns or intents with minimal manual intervention.
+Comprehensive CI/CD Pipeline:
+
+Suggestion: To support horizontal scalability and streamline deployments, implement a comprehensive Continuous Integration/Continuous Deployment (CI/CD) pipeline. This would include automated testing (unit, integration), linting, building Docker images, and automated deployment to your target environments (e.g., staging, production).
+Benefit: A robust CI/CD pipeline reduces manual errors, accelerates the release cycle, and maintains consistency across all deployed instances of your system.
+Dedicated Monitoring and Alerting Solution:
+
+Suggestion: While performance monitoring is included, consider integrating with specialized monitoring and alerting tools. For instance, using Prometheus for collecting metrics, Grafana for creating dynamic dashboards, and Alertmanager for managing and routing alerts.
+Benefit: This provides real-time, in-depth visibility into your system's health and performance, enabling proactive identification and resolution of issues through automated alerts when critical thresholds are breached.
+Structured Configuration Management for Environments:
+
+Suggestion: Beyond versioning config.yaml, establish a clear strategy for managing different configurations across development, staging, and production environments. This could involve environment-specific configuration files (e.g., config.dev.yaml, config.prod.yaml) or using environment variables more extensively for overrides.
+Benefit: Prevents configuration discrepancies, simplifies environment setup, and facilitates smoother transitions between different stages of your deployment pipeline.
+Container Orchestration for Scalability:
+
+Suggestion: For managing and scaling your Docker containers, especially when deploying multiple instances horizontally, consider leveraging a container orchestration platform such as Kubernetes or Docker Swarm. These platforms automate load balancing, service discovery, scaling operations, and self-healing capabilities.
+Benefit: Simplifies the operational complexity of a distributed system, enhances fault tolerance, and ensures high availability of your AI receptionist.
+Gemini 2.5 Flash
